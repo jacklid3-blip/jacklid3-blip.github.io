@@ -1,54 +1,225 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <!--
-    Name: Jack Lidster
-    File: index.html
-    Date 2026/01/16
-    Description: this is the start of the WACKY BIRDWATCHING web page!!!
-    -->
-    <title>INFT-1206-5</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300%7CCinzel+Decorative:700" rel="stylesheet">
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="utf-8">
+  <!--
+  File: index.html
+  Date 2026/01/16
+  Description: Respect counter app
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#01875f">
+  <title>Respect Counter</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+/*
+  File: style.css
+  Date 2026/01/16
+  Description: Google Play style app look
+*/
+:root {
+  --bg: #e8eaed;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #5f6368;
+  --green: #01875f;
+  --on-green: #ffffff;
+  color-scheme: light dark;
+}
 
-  <body>
-    <!-- Header -->
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1f1f1f;
+    --text: #e3e3e3;
+    --muted: #a8abb0;
+    --green: #00a173;
+    --on-green: #00210f;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--surface);
+}
+
+header { display: flex; align-items: center; gap: 16px; }
+
+.icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+h1 { font-size: 22px; font-weight: 500; }
+header p { color: var(--green); font-size: 14px; font-weight: 500; }
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+#count { font-size: 96px; font-weight: 700; overflow-wrap: anywhere; }
+#label { color: var(--muted); font-size: 18px; }
+
+button {
+  margin-top: 32px;
+  padding: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--on-green);
+  font: 500 17px Roboto, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { filter: brightness(0.85); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bg);
+  cursor: pointer;
+}
+
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--muted);
+  cursor: pointer;
+}
+
+input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+input[role="switch"]:checked { background: var(--green); }
+input[role="switch"]:checked::before { transform: translateX(22px); }
+
+.resets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.resets button {
+  flex: 1;
+  margin: 0;
+  padding: 10px;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+  <div class="app">
     <header>
-      <h1>INFT-1206-5</h1>
-        <nav>
-          <ul>
-            <li><a href="https://jacklid3-blip.github.io/index.html">Home (you are here)</a></li>
-            <li><a href="https://jacklid3-blip.github.io/Main%20Labs/Labs.html">labs</a></li>
-            <li><a href="#">Python files</a></li>
-            <li><a href="#">Java files</a></li>
-            <li><a href="#">Misc files</a></li>
-            <li><a href="#">The AI of DOOM!!!</a></li>
-          </ul>
-        </nav>
+      <div class="icon" aria-hidden="true">R</div>
+      <div>
+        <h1>Respect Counter</h1>
+      </div>
     </header>
-    
-    <!-- Main content -->
+
     <main>
-      <!-- Welcome section -->
-      <article>
-        <h2>Welcome</h2>
-        <p>
-          Welcome to Jack lidsters website for storing labs and for ease of access.
-          this place holds links to each and every lab that i have done for INFT-1206-5
-          this website will be updated as i complete more labs. currently only lab 1 and lab 2
-          are complete. however i will also be adding other projects that i do in my own time.
-          all code is mine and i take full responsibility for it. i have modified it to not hold any
-          api keys.
-        </p>
-        <p>
-          so i hope you enjoy looking through my work and if you have any questions please
-          feel free to reach out. (i will not be providing any contact details on this site
-          as it is just for storing my work)
-        </p>
-    </article>
+      <output id="count" aria-live="polite">0</output>
+      <p id="label">Gambits Respected</p>
+      <button id="respect" type="button">Gambits Respected</button>
     </main>
-  </body>
+
+    <label class="setting">
+      <span>Horse Pussy's Respected</span>
+      <input id="mode" type="checkbox" role="switch">
+    </label>
+
+    <div class="resets" role="group" aria-label="Reset counters">
+      <button type="button" data-reset="0">Reset Gambits</button>
+      <button type="button" data-reset="1">Reset Horse Pussy's</button>
+      <button type="button" data-reset="both">Reset both</button>
+    </div>
+  </div>
+
+  <script>
+    const names = ["Gambits Respected", "Horse Pussy's Respected"];
+    const countEl = document.getElementById("count");
+    const label = document.getElementById("label");
+    const button = document.getElementById("respect");
+    const toggle = document.getElementById("mode");
+    let counts = [0, 0];
+
+    // Load saved counts, if there are any
+    try {
+      const saved = JSON.parse(localStorage.getItem("respectCounts"));
+      if (Array.isArray(saved)) counts = saved;
+    } catch (e) {}
+
+    function render() {
+      const i = toggle.checked ? 1 : 0;
+      countEl.textContent = counts[i];
+      label.textContent = names[i];
+      button.textContent = names[i];
+    }
+
+    function save() {
+      try { localStorage.setItem("respectCounts", JSON.stringify(counts)); } catch (e) {}
+      render();
+    }
+
+    button.addEventListener("click", () => {
+      counts[toggle.checked ? 1 : 0]++;
+      save();
+    });
+
+    document.querySelectorAll("[data-reset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const which = b.dataset.reset;
+        if (which === "both") counts = [0, 0];
+        else counts[Number(which)] = 0;
+        save();
+      });
+    });
+
+    toggle.addEventListener("change", render);
+    render();
+  </script>
+</body>
 </html>

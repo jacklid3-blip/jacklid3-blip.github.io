@@ -1,134 +1,126 @@
-/* || General setup */
-    <!--
-    Name: Jack Lidster
-    File: style.css
-    Date 2026/01/16
-    Description: this is the start of the INFT1206 web page
-    -->
+/*
+  Name: Jack Lidster
+  File: style.css
+  Date 2026/01/16
+  Description: Google Play style app look
+*/
+:root {
+  --bg: #e8eaed;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #5f6368;
+  --green: #01875f;
+  --on-green: #ffffff;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1f1f1f;
+    --text: #e3e3e3;
+    --muted: #a8abb0;
+    --green: #00a173;
+    --on-green: #00210f;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
 body {
-  margin: 0;
-}
-
-html {
-  font-size: 10px;
-  background-color: darkgrey;
-}
-
-body {
-  width: 99%;
-  min-width: 0;
-  margin: 0 auto;
-}
-
-/* || typography */
-
-h1,
-h2 {
-  font-family: "Cinzel Decorative", cursive;
-  color: #2a2a2a;
-}
-
-p,
-li {
-  font-family: "Roboto Condensed", sans-serif;
-  color: #2a2a2a;
-}
-
-h1 {
-  font-size: 4rem;
-  text-align: center;
-  text-shadow: 2px 2px 10px black;
-}
-
-h2 {
-  font-size: 3rem;
-  text-align: center;
-}
-
-p,
-li {
-  font-size: 1.6rem;
-  line-height: 1.5;
-}
-
-/* || header layout */
-
-header {
-  margin-bottom: 10px;
-}
-
-main,
-header,
-nav,
-article,
-aside,
-footer,
-section {
-  background-color: #dfa81180;
-  padding: 1%;
-}
-
-h1 {
-  text-transform: uppercase;
+  min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 20px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, sans-serif;
 }
 
-header img {
-  height: 60px;
-}
-
-nav ul {
-  padding: 0;
-  list-style-type: none;
-  display: flex;
-}
-
-nav li {
-  text-align: center;
-  flex: 1;
-}
-
-nav a {
-  font-size: 2rem;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: black;
-}
-
-nav a:hover,
-nav a:focus {
-  color: red;
-}
-
-/* || main layout */
-
-main {
+.app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  padding: 24px;
+  background: var(--surface);
 }
 
-article {
-  flex: 4;
+header { display: flex; align-items: center; gap: 16px; }
+
+.icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 34px;
+  font-weight: 700;
 }
 
-aside {
+h1 { font-size: 22px; font-weight: 500; }
+header p { color: var(--green); font-size: 14px; font-weight: 500; }
+
+main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
 }
 
-aside a {
+#count { font-size: 96px; font-weight: 700; overflow-wrap: anywhere; }
+#label { color: var(--muted); font-size: 18px; }
+
+button {
+  margin-top: 32px;
+  padding: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--on-green);
+  font: 500 17px Roboto, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { filter: brightness(0.85); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bg);
+  cursor: pointer;
+}
+
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--muted);
+  cursor: pointer;
+}
+
+input[role="switch"]::before {
+  content: "";
   display: block;
-  float: left;
-  width: 50%;
+  width: 22px;
+  height: 22px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
 }
 
-aside img {
-  max-width: 100%;
-}
-
-footer {
-  margin-top: 10px;
-}
+input[role="switch"]:checked { background: var(--green); }
+input[role="switch"]:checked::before { transform: translateX(22px); }
